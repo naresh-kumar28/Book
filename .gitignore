@@ -11,6 +11,11 @@ db.sqlite3
 env/
 venv/
 .venv/
+server/
+__pycache__/
+*.pyc
+website/.env
+website/staticfiles/
 
 # Environment variables
 .env
