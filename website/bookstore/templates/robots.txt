@@ -3,8 +3,19 @@ Allow: /
 Disallow: /admin/
 Disallow: /superadmin/
 Disallow: /accounts/
-Disallow: /checkout/
-Disallow: /cart/
+Disallow: /account/
+Disallow: /shop/cart/
+Disallow: /shop/delivery_address/
+Disallow: /shop/payment/
+Disallow: /shop/summary/
+Disallow: /shop/order-success/
+Disallow: /shop/add-to-cart/
+Disallow: /shop/minus-from-cart/
+Disallow: /shop/remove-from-cart/
+Disallow: /shop/buy-now/
+Disallow: /shop/cartCheckout/
+Disallow: /place-order/
 Disallow: /pay/
+Disallow: /success/
 
-Sitemap: /sitemap.xml
+Sitemap: {{ request.scheme }}://{{ request.get_host }}/sitemap.xml

@@ -146,11 +146,16 @@ def returnRefund(req):
 
 #Shop Section
 
-def productDetails(req, id):
+def productDetailsById(req, id):
+    product = get_object_or_404(Product, id=id, status='published')
+    return redirect('product-details', slug=product.slug, permanent=True)
+
+
+def productDetails(req, slug):
     data = {}
     last_24_hours = timezone.now() - timedelta(hours=24)
     last_30_days = timezone.now() - timedelta(days=30)
-    product = get_object_or_404(Product, id=id, status='published')
+    product = get_object_or_404(Product, slug=slug, status='published')
 
     data['product'] = product
     data['categories'] = Category.objects.all()
@@ -188,10 +193,10 @@ def productDetails(req, id):
             if viewed_at >= one_week_ago:
                 filtered_recent.append(item)
 
-    recent_viewed = [item for item in filtered_recent if item['id'] != id]
+    recent_viewed = [item for item in filtered_recent if item['id'] != product.id]
 
     recent_viewed.insert(0, {
-        'id': id,
+        'id': product.id,
         'viewed_at': now.isoformat()
     })
 

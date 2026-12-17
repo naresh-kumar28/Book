@@ -1,6 +1,6 @@
 {% extends 'shop/shopbase.html' %}
 
-{% block title %} Book Warm | Cart {% endblock %}
+{% block title %} Book Worm | Cart {% endblock %}
 
 {% block content %}
 
@@ -39,7 +39,7 @@
                         <tr class="group">
                             <td class="px-4 py-5">
                                 <div class="flex items-center gap-4">
-                                    <a href="{% url 'product-details' cart_item.item.id %}"
+                                    <a href="{% url 'product-details' cart_item.item.slug %}"
                                         class="w-16 h-16 shrink-0 bg-gray-50 rounded-lg overflow-hidden border border-gray-100 block">
                                         {% if cart_item.item.image %}
                                         <img src="{{ cart_item.item.image.url }}" alt="{{ cart_item.item.title }}"
@@ -53,7 +53,7 @@
                                     </a>
 
                                     <div>
-                                        <a href="{% url 'product-details' cart_item.item.id %}"
+                                        <a href="{% url 'product-details' cart_item.item.slug %}"
                                             class="font-semibold text-gray-800 text-base leading-tight hover:text-orange-600 transition-colors">
                                             {{ cart_item.item.title }}
                                         </a>
@@ -117,7 +117,7 @@
                 {% for cart_item in order.items.all %}
                 <div class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm">
                     <div class="flex gap-3">
-                        <a href="{% url 'product-details' cart_item.item.id %}"
+                        <a href="{% url 'product-details' cart_item.item.slug %}"
                             class="w-20 h-20 shrink-0 bg-gray-50 rounded-xl overflow-hidden border border-gray-100 block">
                             {% if cart_item.item.image %}
                             <img src="{{ cart_item.item.image.url }}" alt="{{ cart_item.item.title }}"
@@ -130,7 +130,7 @@
                         </a>
 
                         <div class="min-w-0 flex-1">
-                            <a href="{% url 'product-details' cart_item.item.id %}"
+                            <a href="{% url 'product-details' cart_item.item.slug %}"
                                 class="font-semibold text-gray-800 text-sm leading-5 hover:text-orange-600 transition-colors line-clamp-2">
                                 {{ cart_item.item.title }}
                             </a>

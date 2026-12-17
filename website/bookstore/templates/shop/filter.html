@@ -1,5 +1,12 @@
 {% extends 'base.html' %}
 
+{% block title %}{{ title|default:"All Books" }} | Book Worm{% endblock %}
+{% block meta_description %}Browse {{ title|default:"all books" }} at Book Worm. Shop original academic books, novels, and bestsellers with fast delivery and great discounts.{% endblock %}
+{% block og_title %}{{ title|default:"All Books" }} | Book Worm{% endblock %}
+{% block og_description %}Browse {{ title|default:"all books" }} at Book Worm. Shop original academic books, novels, and bestsellers with fast delivery and great discounts.{% endblock %}
+{% block twitter_title %}{{ title|default:"All Books" }} | Book Worm{% endblock %}
+{% block twitter_description %}Browse {{ title|default:"all books" }} at Book Worm. Shop original academic books, novels, and bestsellers with fast delivery and great discounts.{% endblock %}
+
 {% block content %}
 
 {% include 'includes/category.html' %}
@@ -150,7 +157,7 @@
                         </svg>
                     </a>
             
-                    <a href="{% url 'product-details' book.id %}" class="block">
+                    <a href="{% url 'product-details' book.slug %}" class="block">
                         <div
                             class="relative h-40 md:h-52 flex items-center justify-center mb-3 md:mb-4 bg-gray-50 rounded-xl overflow-hidden img-skeleton-container">
                             <div class="relative flex items-center justify-center w-full h-full">

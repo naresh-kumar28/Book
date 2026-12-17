@@ -19,7 +19,8 @@ urlpatterns = [
     path('return-refund/',returnRefund , name='return-refund'),
 
     #Shop Section
-    path('shop/product-details/<int:id>/', productDetails, name='product-details'),
+    path('shop/product-details/<int:id>/', productDetailsById, name='product-details-id'),
+    path('shop/product-details/<slug:slug>/', productDetails, name='product-details'),
     path('shop/filter/', filter, name='filter'),
     path('shop/filter/<slug:slug>/', filter, name='category_filter'),
     path('shop/filter/author/<slug:author_slug>/', filter, name='author_filter'),

@@ -67,7 +67,7 @@
                         </svg>
                     </a>
 
-                    <a href="{% url 'product-details' book.id %}">
+                    <a href="{% url 'product-details' book.slug %}">
 
                         <div class="relative h-52 flex items-center justify-center mb-4 bg-gray-50 rounded-xl overflow-hidden img-skeleton-container">
                             <div class="relative flex items-center justify-center w-full">
@@ -194,7 +194,7 @@
                             </svg>
                         </a>
 
-                        <a href="{% url 'product-details' book.id %}">
+                        <a href="{% url 'product-details' book.slug %}">
                             <div
                                 class="relative h-52 flex items-center justify-center mb-4 bg-gray-50 rounded-xl overflow-hidden img-skeleton-container">
                                 <div class="relative flex items-center justify-center w-full">

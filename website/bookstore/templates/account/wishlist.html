@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Book Warm | Profile Dashboard{% endblock %}
+{% block title %}Book Worm | Profile Dashboard{% endblock %}
 
 {% block content %}
 
@@ -48,7 +48,7 @@
                                 </svg>
                             </a>
                 
-                            <a href="{% url 'product-details' item.product.id %}" class="block">
+                            <a href="{% url 'product-details' item.product.slug %}" class="block">
                                 <div
                                     class="relative h-40 md:h-52 flex items-center justify-center mb-3 md:mb-4 bg-gray-50 rounded-xl overflow-hidden">
                                     <div class="relative flex items-center justify-center w-full h-full">

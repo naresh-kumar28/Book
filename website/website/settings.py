@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "crispy_tailwind",
 
     'django.contrib.sites',
+    'django.contrib.sitemaps',
     'allauth',
     'allauth.account',
 

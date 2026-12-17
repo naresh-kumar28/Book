@@ -4,6 +4,7 @@ from decimal import Decimal
 from django.utils import timezone
 from django.core.exceptions import ValidationError
 from django.db.models import Avg, Count
+from django.urls import reverse
 
 # Create your models here.
 
@@ -27,6 +28,9 @@ class Category(models.Model):
     cat_name = models.CharField(max_length=100)
     cat_slug = models.SlugField(unique=True)
 
+    def get_absolute_url(self):
+        return reverse('category_filter', args=[self.cat_slug])
+
     def __str__(self):
         return self.cat_name
 
@@ -36,7 +40,10 @@ class Author(models.Model):
     author_image = models.ImageField(upload_to='authors/profiles/', blank=True, null=True)
     author_slug = models.SlugField(unique=True)
     created_at = models.DateTimeField(auto_now_add=True, blank=True, null=True)
-    
+
+    def get_absolute_url(self):
+        return reverse('author_filter', args=[self.author_slug])
+
     def __str__(self):
         return self.author_name
 
@@ -61,7 +68,10 @@ class Publisher(models.Model):
     publisher_name = models.CharField(max_length=200) # e.g., Rupa Publications, Bloomsbury India
     publisher_image = models.ImageField(upload_to='publishers/logos/', blank=True, null=True, help_text="Publisher ka logo")
     publisher_slug = models.SlugField(unique=True)
-    
+
+    def get_absolute_url(self):
+        return reverse('publisher_filter', args=[self.publisher_slug])
+
     def __str__(self):
         return self.publisher_name
 
@@ -104,6 +114,9 @@ class Product(models.Model):
     
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    def get_absolute_url(self):
+        return reverse('product-details', args=[self.slug])
 
     def __str__(self):
         return self.title

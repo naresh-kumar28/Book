@@ -15,19 +15,35 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from django.contrib.sitemaps.views import sitemap
 from django.urls import path, include
-from django.views.generic import TemplateView
+from django.views.generic import TemplateView, RedirectView
 
 from django.conf import settings
 from django.conf.urls.static import static
-from django.views.generic import RedirectView
+
+from bookstore.sitemaps import (
+    StaticViewSitemap,
+    ProductSitemap,
+    CategorySitemap,
+    AuthorSitemap,
+    PublisherSitemap,
+)
+
+sitemaps = {
+    'static': StaticViewSitemap,
+    'products': ProductSitemap,
+    'categories': CategorySitemap,
+    'authors': AuthorSitemap,
+    'publishers': PublisherSitemap,
+}
 
 urlpatterns = [
     path('superadmin/', admin.site.urls),
     path('accounts/', include('allauth.urls')),
     path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type='text/plain')),
     path('manifest.json', TemplateView.as_view(template_name='manifest.json', content_type='application/json')),
-    path('sitemap.xml', TemplateView.as_view(template_name='sitemap.xml', content_type='application/xml')),
+    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
     path('favicon.ico', RedirectView.as_view(url='/static/favicon.png', permanent=True)),
     path('', include('bookstore.urls')),
 ]
